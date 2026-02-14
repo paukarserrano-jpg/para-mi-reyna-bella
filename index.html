@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Mi Amor ❤️</title>
+
+<style>
+body{
+    margin:0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg,#ff758c,#ff7eb3);
+    height:100vh;
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:white;
+    text-align:center;
+}
+
+.container{
+    background: rgba(0,0,0,0.35);
+    padding:40px;
+    border-radius:20px;
+    backdrop-filter: blur(10px);
+    box-shadow:0 0 25px rgba(0,0,0,0.4);
+    animation: fadeIn 2s ease;
+}
+
+h1{
+    font-size:2.5em;
+    margin-bottom:10px;
+}
+
+p{
+    font-size:1.2em;
+    line-height:1.6em;
+}
+
+button{
+    margin-top:20px;
+    padding:15px 25px;
+    font-size:16px;
+    border:none;
+    border-radius:30px;
+    background:white;
+    color:#ff4b7d;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.1);
+    background:#ffe3ec;
+}
+
+@keyframes fadeIn{
+    from{opacity:0; transform:translateY(30px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+/* Corazones */
+.heart{
+    position:absolute;
+    color:white;
+    font-size:20px;
+    animation: float 6s linear infinite;
+}
+
+@keyframes float{
+    from{
+        transform:translateY(100vh) scale(0);
+        opacity:1;
+    }
+    to{
+        transform:translateY(-10vh) scale(1.5);
+        opacity:0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Para Ti ❤️</h1>
+    <p>
+        Desde que llegaste a mi vida todo es más bonito.  
+        Eres mi persona favorita, mi tranquilidad y mi felicidad.  
+        Gracias por existir y por estar conmigo. 💕
+    </p>
+
+    <button onclick="mostrar()">Presiona aquí 💌</button>
+
+    <p id="mensaje" style="margin-top:20px; display:none;">
+        Te amo muchísimo ❤️  
+        Prometo estar contigo en cada momento, bueno o malo.  
+        Eres lo mejor que me ha pasado 💖
+    </p>
+</div>
+
+<script>
+function mostrar(){
+    document.getElementById("mensaje").style.display="block";
+}
+
+/* Crear corazones */
+function crearCorazon(){
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random()*100 + "vw";
+    heart.style.fontSize = (Math.random()*20+10)+"px";
+    document.body.appendChild(heart);
+
+    setTimeout(()=>{
+        heart.remove();
+    },6000);
+}
+
+setInterval(crearCorazon,500);
+</script>
+
+</body>
+</html>
